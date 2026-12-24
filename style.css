@@ -47,3 +47,8 @@ iframe{display:block;width:100%;border:0;border-radius:12px}
 .count span{font-size:.75rem;color:var(--beige)}
 .closing{margin-top:48px;font:italic clamp(1.4rem,4vw,1.8rem) var(--serif);color:var(--wine)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.more{margin:24px 20px;font:italic clamp(1.3rem,4vw,1.7rem) var(--serif);color:var(--wine)}
+.song{padding:32px 0;border-top:1px solid rgba(185,154,101,.45)}
+.song h3{font:400 1.35rem var(--serif)}
+.song p{color:var(--beige);margin:4px 0 16px}
+.sign{margin-top:24px;color:var(--beige)}
