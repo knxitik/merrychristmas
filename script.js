@@ -35,3 +35,24 @@ openButton.addEventListener("click", () => {
     openButton.textContent = "A little something for you...";
 });
 
+/* ENVELOPE ANIMATION */
+
+.envelope {
+    transition: transform 0.7s ease;
+}
+
+.envelope-area.opening .envelope {
+    transform: translateY(-15px) scale(1.08);
+}
+
+.envelope-area.opening .envelope-flap {
+    transform: rotateX(180deg);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+}
+
+.envelope-area.opening .seal {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
