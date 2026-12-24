@@ -1,117 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merry Christmas, na bujamma</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f8f3e9">
+    <meta name="description" content="A little Christmas surprise made just for you.">
+
+    <title>A Little Christmas Surprise</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 </head>
+
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
 
-<!-- Music control (starts only after a click) -->
-<button id="music" class="music" type="button" aria-pressed="false" aria-label="Play music">
-  <span class="music__icon" aria-hidden="true">&#9835;</span>
-  <span class="music__text">music</span>
-</button>
-<p id="music-note" class="music-note" role="status" aria-live="polite"></p>
-<div id="yt-holder" class="yt-holder" aria-hidden="true"><div id="yt-player"></div></div>
+    <div class="snow-container" id="snow"></div>
 
-<main>
-<!-- SCREEN 1 + 2: landing and envelope -->
-<section id="landing" class="landing">
-  <p class="label">a little christmas surpries</p>
+    <!-- OPENING PAGE -->
 
-  <svg class="star twinkle" viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
-    <path d="M50 4 L58 38 L94 38 L65 58 L76 94 L50 72 L24 94 L35 58 L6 38 L42 38 Z" fill="none" stroke="#7D3539" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="50" cy="50" r="3" fill="#7D3539"/>
-  </svg>
+    <main class="hero" id="hero">
 
-  <h1>Merry Christmas,<br><em>my favourite person.</em></h1>
-  <p class="intro">A little something made just for you. I hope this makes your Christmas a little more special.</p>
-  <button id="open" class="btn" type="button">Open your little surprise</button>
+        <div class="hero-decoration">✳</div>
 
-  <div id="envelope" class="envelope" aria-hidden="true">
-    <div class="envelope__back"></div>
-    <div class="envelope__card"><span>for Keerthi</span></div>
-    <div class="envelope__front"></div>
-    <div class="envelope__flap"></div>
-    <div class="seal">
-      <svg viewBox="0 0 60 60" width="100%" height="100%">
-        <circle cx="30" cy="30" r="27" fill="#7D3539"/>
-        <circle cx="30" cy="30" r="21" fill="none" stroke="#54262B" stroke-width="1.5"/>
-        <path d="M30 17 L33 27 L43 27 L35 33 L38 43 L30 37 L22 43 L25 33 L17 27 L27 27 Z" fill="#54262B"/>
-      </svg>
-    </div>
-  </div>
+        <p class="eyebrow">a little christmas surprise</p>
 
-  <p class="footer">made with conrad's love &middot; december 25 2026</p>
-</section>
+        <h1>
+            Merry Christmas,
+            <span>na bujamma.</span>
+        </h1>
 
-<!-- SCREEN 3: letter -->
-<section id="letter-section" class="letter-section" hidden>
-  <article class="letter" id="letter">
-    <header class="letter__top">
-      <span class="letter__date">december 25, 2026</span>
-      <span class="letter__star" aria-hidden="true">&#10022;</span>
-    </header>
-    <h2>To Keerthi Ji</h2>
+        <p class="intro">
+            A little something made just for you.
+            I hope this makes your Christmas a little more special.
+        </p>
 
-    <p>Merryyy Christmas!!! Keerthiii its finally the time of the year; not just because it is Christmas it is also because we are 6 like genuinely SIX days away from us turning into a year. Uk time did not fly, it just teleported again to December.</p>
+        <button class="open-button" id="openButton">
+            Open your surprise Madam
+            <span>↗</span>
+        </button>
 
-    <p>The butterflies that lingered in my stomach, the texts we passed to each other, those reels reminding us of how we're just more than friends and we have a lot to face. I also remember that you sent me a reel saying "love you love you love you" like ammooooiiii madammm I did not know uh could lovebait me like that.</p>
+        <div class="envelope-area" id="envelopeArea">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-paper"></div>
+                <div class="envelope-body"></div>
+                <div class="seal">✳</div>
+            </div>
+        </div>
 
-    <p>We had our ups and downs, maybe a little more recently; but we faced them all and here are we! The first Christmas I have ever been serious tbh heheee loll.</p>
+        <p class="bottom-note">
+            made with conrad's love · dec 25, 2026
+        </p>
 
-    <p>And uk wht we shall and we will celebrate Christmas one day together in our home, with our children. The warmth, the carols and the winter bells will all remind us of how far we would have been by that time.</p>
+    </main>
 
-    <p>The glances we gave each other at school, the little game we played with our feet during lunch break, talks we had during test preparations in class. we never gave up even if we had difficult circumstances around us - parents, teachers, family; is what makes us stronger than ever and helps us deal with it.</p>
 
-    <p>All of itt, I never want myself to forget these; I am totally convinced that even if I lost my memory the only thing that I would remember is uh.</p>
+    <!-- LETTER SECTION -->
 
-    <p>Maybe We did not give a lot of handwritten letters to each other, but I want you to know that whatever efforts we put into us, We will not stop appreciating it.</p>
+    <main class="content hidden" id="content">
 
-    <p>Well, I do not want to make this soo long uk yyy?? I have to save some words for new year too 😭😭😭😭</p>
+        <section class="letter" id="letter">
 
-    <p>Okieeeee just enjoy this Christmas and cut yourself some slack for this moment; I reckon that you will excel in your studies, and your health; please do not stop caring for yourself. I loveeeeeee uhhhh sooo muchhhh Keerthiiiiiiii (I am still waiting when uh would let me say "I love you more". I guess that right only stays with uhh 👀)</p>
+            <div class="letter-top">
+                <span>December 25, 2026</span>
+                <span>✳</span>
+            </div>
 
-    <p>Haveee a reallyyy great day, by the way uh remember these emojis? 🤧😶‍🌫️👉👈 Its all circle againnn 😭😭😭😭😭</p>
+            <h2>To Keerthi ji,</h2>
+        
+<div class="letter-content">
 
-    <div class="signoff">
-      <p class="signoff__hearts" aria-hidden="false">💗💗💗💗💗💗💗💗💗💗💗💗💗</p>
-      <p class="signoff__ribbons">🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀</p>
-      <p class="signoff__name"><em>always yours,</em><br>Conrad</p>
-    </div>
+    <p>Merryyy Christmas!!! Keerthiii its finally the time of the year; not just because it is Christmas it is also because we are 6 like genuinely SIX days away from us turning into a year. Uk time did not fly, it just teleported again to December. The butterflies that lingered in my stomach, the texts we passed to each other, those reels reminding us of how we're just more than friends and we have a lot to face. I also remember that you sent me a reel saying "love you love you love you" like ammooooiiii madammm I did not know uh could lovebait me like that.</p>
 
-    <footer class="letter__footer">a little piece of us &middot; this christmas, is all for uh</footer>
-  </article>
-</section>
+    <p>We had our ups and downs, maybe a little more recently; but we faced them all and here are we! The first Christmas I have ever been serious tbh heheee loll. And uk wht we shall and we will celebrate Christmas one day together in our home, with our children. The warmth, the carols and the winter bells will all remind us of how far we would have been by that time.</p>
 
-<!-- SCREEN 4: ending -->
-<section id="ending" class="ending" hidden>
-  <div class="ending__glow" aria-hidden="true"></div>
-  <svg class="tree" viewBox="0 0 120 150" width="110" aria-hidden="true">
-    <g fill="none" stroke="#294C3B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M60 14 L38 52 H50 L28 88 H44 L20 126 H100 L76 88 H92 L70 52 H82 Z"/>
-      <path d="M60 126 V140"/>
-    </g>
-    <circle cx="52" cy="70" r="3.5" fill="#7D3539"/><circle cx="70" cy="100" r="3.5" fill="#7D3539"/>
-    <circle cx="48" cy="108" r="3.5" fill="#9B8173"/><circle cx="66" cy="62" r="3" fill="#9B8173"/>
-    <path d="M60 4 L62 11 L69 11 L63.500 15 L65.500 22 L60 18 L54.500 22 L56.500 15 L51 11 L58 11Z" fill="#7D3539" class="twinkle"/>
-  </svg>
-  <span class="spark s1 twinkle" aria-hidden="true">&#10022;</span>
-  <span class="spark s2 twinkle" aria-hidden="true">&#10022;</span>
-  <span class="spark s3 twinkle" aria-hidden="true">&#10022;</span>
-  <h2>Merry Christmas, Keerthi.</h2>
-  <p>Wherever this year takes us, I hope you always feel how loved you are.</p>
-  <p class="ending__small"><em>See you in the next chapter.</em></p>
-  <button id="replay" class="btn btn--ghost" type="button">read it again</button>
-</section>
-</main>
-<script src="script.js"></script>
+    <p>The glances we gave each other at school, the little game we played with our feet during lunch break, talks we had during test preparations in class. we never gave up even if we had difficult circumstances around us academics, parents and teachers; is what makes us stronger than ever and helps us deal with it.</p>
+
+    <p>All of itt, I never want myself to forget these; I am totally convinced that even if I lost my memory the only thing that I would remember is uh. Maybe We did not give a lot of handwritten letters to each other, but I want you to know that whatever efforts we put into us, We will not stop appreciating it.</p>
+
+    <p>Well, I do not want to make this soo long uk yyy?? I have to save some words for new year too 😭😭😭😭 Okieeeee just enjoy this Christmas and cut yourself some slack for this moment; I reckon that you will excel in your studies, and your health; please do not stop caring for yourself.</p>
+
+    <p>I loveeeeeee uhhhh sooo muchhhh Keerthiii (I am still waiting when uh would let me say "I love you more". I guess that right only stays with uhh 👀)</p>
+
+    <p>Have a really great day ahead 😭😭😭😭😭😭💗💗💗💗💗💗💗💗💗💗💗🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀</p>
+
+</div>
+            <div class="letter-signoff">
+                <span>With love,</span>
+                <span class="signoff-name">Always yours.</span>
+            </div>
+
+            <div class="letter-bottom">
+                a little piece of us · may you cherish this christmas better than ever
+            </div>
+
+        </section>
+
+
+        <!-- SPOTIFY SECTION -->
+
+        <section class="music-section">
+
+            <div class="section-decoration">♪</div>
+
+            <p class="eyebrow">uhmm this christmas song makes me remind of uh so well</p>
+
+            <h2>one song for this time. 💗🎀</h2>
+
+            <p class="music-description">
+                because Christmas wouldn't feel quite the same without it.
+            </p>
+
+            <div class="spotify-frame">
+                <iframe
+                    src="https://open.spotify.com/embed/track/0bYg9bo50gSsH3LtXe2SQn?utm_source=generator&theme=0"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allowfullscreen=""
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <p class="music-note">
+                Best enjoyed with a little Christmas spirit.
+            </p>
+
+        </section>
+
+
+        <!-- ANNIVERSARY COUNTDOWN -->
+
+        <section class="countdown-section">
+
+            <div class="countdown-decoration">✧</div>
+
+            <p class="eyebrow">and like that </p>
+
+            <h2>Almost a year of us.</h2>
+
+            <p class="countdown-description">
+                Six days from Christmas, another little milestone.
+                Here's to everything that brought us here.
+            </p>
+
+            <div class="countdown" id="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+            <p class="anniversary-date">
+                31 · 12 · 2026
+            </p>
+
+            <div class="countdown-ending" id="countdownEnding">
+                Here's to our little story. 💗
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            <div class="footer-star">✳</div>
+            <p>Made with love, just for you.</p>
+            <span>conrad</span>
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
 </body>
 </html>
