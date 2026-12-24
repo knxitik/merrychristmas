@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         openEnvelope.disabled = false;
       }, 500);
 
-    }, 950);
+    }, 2400);
   });
 
   // OPEN THE LITTLE NOTE.
