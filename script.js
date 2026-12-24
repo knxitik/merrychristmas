@@ -1,140 +1,146 @@
 
-// ======================================
-// CHRISTMAS FOR KEERTHI
-// ======================================
+document.addEventListener("DOMContentLoaded", () => {
 
+    const openButton = document.getElementById("openButton");
+    const hero = document.getElementById("hero");
+    const content = document.getElementById("content");
+    const envelopeArea = document.getElementById("envelopeArea");
 
-// 1. SNOWFALL
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-const snowContainer = document.getElementById("snow");
+    /* ENVELOPE OPENING */
 
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
+    let letterOpened = false;
 
-function createSnowflake() {
+    if (openButton && hero && content && envelopeArea) {
 
-    if (reducedMotion) return;
+        openButton.addEventListener("click", () => {
 
-    const snowflake = document.createElement("span");
+            if (letterOpened) return;
 
-    snowflake.classList.add("snowflake");
-    snowflake.textContent = "❄";
+            letterOpened = true;
+            openButton.disabled = true;
+            openButton.textContent = "Opening your letter...";
 
-    snowflake.style.left = Math.random() * 100 + "vw";
-    snowflake.style.fontSize =
-        (Math.random() * 8 + 7) + "px";
+            envelopeArea.classList.add("opening");
 
-    const duration = Math.random() * 7 + 8;
+            const revealDelay = reducedMotion ? 50 : 1400;
 
-    snowflake.style.animationDuration = duration + "s";
-    snowflake.style.opacity = Math.random() * 0.4 + 0.2;
+            setTimeout(() => {
 
-    snowContainer.appendChild(snowflake);
+                hero.classList.add("hidden");
+                content.classList.remove("hidden");
 
-    setTimeout(() => {
-        snowflake.remove();
-    }, duration * 1000);
-}
+                window.scrollTo({
+                    top: 0,
+                    behavior: reducedMotion ? "auto" : "smooth"
+                });
 
-if (!reducedMotion) {
-    setInterval(createSnowflake, 450);
-}
+            }, revealDelay);
 
-
-// 2. ENVELOPE OPENING
-
-const openButton = document.getElementById("openButton");
-const envelopeArea = document.getElementById("envelopeArea");
-
-const hero = document.getElementById("hero");
-const content = document.getElementById("content");
-
-let letterOpened = false;
-
-openButton.addEventListener("click", () => {
-
-    if (letterOpened) return;
-
-    letterOpened = true;
-
-    openButton.disabled = true;
-    openButton.textContent = "Opening your letter...";
-
-    envelopeArea.classList.add("opening");
-
-    setTimeout(() => {
-
-        hero.classList.add("hidden");
-
-        content.classList.remove("hidden");
-
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "instant" : "smooth"
         });
 
-    }, reducedMotion ? 0 : 1100);
-
-});
-
-
-// 3. ANNIVERSARY COUNTDOWN
-
-// Change this date if your anniversary date is different.
-
-const anniversaryDate = new Date(
-    2026, 11, 31, 0, 0, 0
-);
-
-const daysElement = document.getElementById("days");
-const hoursElement = document.getElementById("hours");
-const minutesElement = document.getElementById("minutes");
-const secondsElement = document.getElementById("seconds");
-
-const countdownEnding = document.getElementById("countdownEnding");
-
-function updateCountdown() {
-
-    const now = new Date();
-
-    const difference = anniversaryDate.getTime() - now.getTime();
-
-    if (difference <= 0) {
-
-        daysElement.textContent = "00";
-        hoursElement.textContent = "00";
-        minutesElement.textContent = "00";
-        secondsElement.textContent = "00";
-
-        countdownEnding.textContent =
-            "It's our anniversary! Here's to us. ♡";
-
-        return;
     }
 
-    const days = Math.floor(
-        difference / (1000 * 60 * 60 * 24)
-    );
+    /* SNOWFALL */
 
-    const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
-    );
+    const snowContainer = document.getElementById("snow");
 
-    const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
-    );
+    if (snowContainer && !reducedMotion) {
 
-    const seconds = Math.floor(
-        (difference / 1000) % 60
-    );
+        function createSnowflake() {
 
-    daysElement.textContent = String(days).padStart(2, "0");
-    hoursElement.textContent = String(hours).padStart(2, "0");
-    minutesElement.textContent = String(minutes).padStart(2, "0");
-    secondsElement.textContent = String(seconds).padStart(2, "0");
-}
+            const snowflake = document.createElement("span");
 
-updateCountdown();
+            snowflake.className = "snowflake";
+            snowflake.textContent = "❄";
 
-setInterval(updateCountdown, 1000);
+            snowflake.style.left = Math.random() * 100 + "vw";
+            snowflake.style.fontSize =
+                (Math.random() * 9 + 8) + "px";
+
+            const duration = Math.random() * 5 + 6;
+
+            snowflake.style.animationDuration = duration + "s";
+
+            snowContainer.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, duration * 1000);
+
+        }
+
+        setInterval(createSnowflake, 450);
+
+    }
+
+    /* ANNIVERSARY COUNTDOWN */
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    const countdownEnding = document.querySelector(".countdown-ending");
+
+    // December 31, 2026 at midnight, local time.
+    const anniversaryDate = new Date(2026, 11, 31, 0, 0, 0);
+
+    function updateCountdown() {
+
+        if (
+            !daysElement ||
+            !hoursElement ||
+            !minutesElement ||
+            !secondsElement
+        ) return;
+
+        const now = new Date();
+        const difference = anniversaryDate.getTime() - now.getTime();
+
+        if (difference <= 0) {
+
+            daysElement.textContent = "00";
+            hoursElement.textContent = "00";
+            minutesElement.textContent = "00";
+            secondsElement.textContent = "00";
+
+            if (countdownEnding) {
+                countdownEnding.textContent =
+                    "It's our anniversary! Here's to us. ♡";
+            }
+
+            return;
+
+        }
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        daysElement.textContent = String(days).padStart(2, "0");
+        hoursElement.textContent = String(hours).padStart(2, "0");
+        minutesElement.textContent = String(minutes).padStart(2, "0");
+        secondsElement.textContent = String(seconds).padStart(2, "0");
+
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+});
