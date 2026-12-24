@@ -1,25 +1,23 @@
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const behavior = calm ? 'auto' : 'smooth';
-const later = (fn, ms) => setTimeout(fn, calm ? 0 : ms);
-let opened = false;
-
-function openSurprise() {
-  const read = () => $('read').scrollIntoView({ behavior });
-  if (opened) return read();
-  opened = true;
-  $('env').classList.add('big');                                  // grows first
-  later(() => {
-    $('env').scrollIntoView({ block: 'center', behavior });
-    $('env').classList.add('open');                               // then opens
-  }, 950);
-  later(() => {
-    $('after').classList.add('show');
-    $('btn').firstChild.textContent = 'Read your letter ';
-    later(read, 900);
-  }, 3600);
+const steps = [...document.querySelectorAll('.step')];
+let current = 0;
+function next() {
+  steps[current].classList.remove('on');
+  steps[++current].classList.add('on');
+  scrollTo(0, 0);
 }
-$('btn').onclick = $('env').onclick = openSurprise;
+document.querySelectorAll('.next').forEach(b => b.onclick = next);
+$('replay').onclick = () => location.reload();
+
+function openEnvelope() {
+  const env = $('env');
+  if (env.classList.contains('open')) return;
+  env.classList.add('open');
+  setTimeout(next, calm ? 600 : 3600);
+}
+$('env').onclick = openEnvelope;
+$('env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } };
 
 // 00:00 on 31 December 2026, visitor's local time
 const target = new Date(2026, 11, 31);

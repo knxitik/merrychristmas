@@ -9,26 +9,29 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
+<section class="step on">
   <div class="star" aria-hidden="true">✳&#xFE0E;</div>
   <p class="kicker">a little christmas surprise</p>
   <h1>Merry Christmas, <em>na bujamma.</em></h1>
   <p class="intro">A little something made just for you. I hope this makes your Christmas a little more special.</p>
-  <button id="btn">Open your surprise Madam <span aria-hidden="true">↗&#xFE0E;</span></button>
-  <div class="env" id="env">
+  <button class="next">Open your surprise Madam ↗&#xFE0E;</button>
+  <p class="made">made with conrad's love · dec 25, 2026</p>
+</section>
+
+<section class="step">
+  <h2>A Letter For You!</h2>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
     <div class="back"></div>
     <div class="note">for you, Keerthi</div>
     <div class="flap"><i></i></div>
-    <div class="front"><i class="l"></i><i class="r"></i><i class="b"></i><span>For Keerthi</span></div>
-    <div class="seal" aria-hidden="true">♥&#xFE0E;</div>
+    <div class="front"><i class="l"></i><i class="r"></i><i class="b"></i></div>
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 60 60" fill="none" stroke="#8a5a28" stroke-width="1.6" stroke-linejoin="round"><circle cx="30" cy="30" r="25"/><path d="M30 27C22 17 13 18 15 26s10 5 15 1c5 4 13 7 15-1s-7-9-15 1ZM28 29l-9 15 6-2 2 5 3-17 3 17 2-5 6 2-9-15"/><circle cx="30" cy="27.5" r="2.5"/></svg></div>
   </div>
-  <p class="made">made with conrad's love · dec 25, 2026</p>
-</header>
+  <p class="hint">(tap on the envelope to open)</p>
+</section>
 
-<main id="after">
-  <section id="read">
-    <article class="paper">
-<div id="letter">Merryyy Christmas!!!
+<section class="step">
+  <article class="paper"><div id="letter">Merryyy Christmas!!!
 
 Keerthiii its finally the time of the year; not just because it is Christmas it is also because we are 6 like genuinely SIX days away from us turning into a year. Uk time did not fly, it just teleported again to December.
 
@@ -48,13 +51,13 @@ Okieeeee just enjoy this Christmas and cut yourself some slack for this moment; 
 
 I loveeeeeee uhhhh sooo muchhhh Keerthiii (I am still waiting when uh would let me say "I love you more". I guess that right only stays with uhh 👀)
 
-Have a really great day ahead 😭😭😭😭😭😭💗💗💗💗💗💗💗💗💗💗💗🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀</div>
-    </article>
-  </section>
+Have a really great day ahead 😭😭😭😭😭😭💗💗💗💗💗💗💗💗💗💗💗🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀</div></article>
+  <button class="next">keep going</button>
+</section>
 
+<section class="step">
   <p class="more">I have one more thing for you.</p>
-
-  <section>
+  <div class="songs">
     <h2>Songs that remind me of you</h2>
     <article class="song">
       <h3>All I Want for Christmas Is You</h3>
@@ -91,20 +94,22 @@ Have a really great day ahead 😭😭😭😭😭😭💗💗💗💗💗💗�
       <p>One of my favourites because it reminds me of you.</p>
       <iframe src="https://open.spotify.com/embed/track/76qPrPwuu0gLX4P7e5TyTL" height="80" title="Kadalalle" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
     </article>
-  </section>
+  </div>
+  <button class="next">one last thing</button>
+</section>
 
-  <section>
-    <h2 id="when">Until our first anniversary</h2>
-    <div class="count">
-      <div><b id="d">0</b><span>Days</span></div>
-      <div><b id="h">00</b><span>Hours</span></div>
-      <div><b id="m">00</b><span>Minutes</span></div>
-      <div><b id="s">00</b><span>Seconds</span></div>
-    </div>
-    <p class="closing">Here's to our little story. ♡</p>
-    <p class="sign">— Conrad</p>
-  </section>
-</main>
+<section class="step">
+  <h2 id="when">Until our first anniversary</h2>
+  <div class="count">
+    <div><b id="d">0</b><span>Days</span></div>
+    <div><b id="h">00</b><span>Hours</span></div>
+    <div><b id="m">00</b><span>Minutes</span></div>
+    <div><b id="s">00</b><span>Seconds</span></div>
+  </div>
+  <p class="more">Here's to our little story. ♡</p>
+  <p class="made">— Conrad</p>
+  <button id="replay">Replay</button>
+</section>
 <script src="script.js"></script>
 </body>
 </html>
