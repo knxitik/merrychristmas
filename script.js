@@ -1,27 +1,20 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  // PAGE ELEMENTS
-  const pages = [
-    document.getElementById("page1"),
-    document.getElementById("page2"),
-    document.getElementById("page3"),
-    document.getElementById("page4"),
-    document.getElementById("page5")
-  ];
+  const pages = Array.from(
+    { length: 5 },
+    (_, index) => document.getElementById(`page${index + 1}`)
+  );
 
   const dots = [...document.querySelectorAll(".dot")];
 
-  // BUTTONS
   const openEnvelope = document.getElementById("openEnvelope");
+  const envelope = openEnvelope?.querySelector(".envelope");
+
   const openLetter = document.getElementById("openLetter");
   const finishLetter = document.getElementById("finishLetter");
   const musicNext = document.getElementById("musicNext");
   const replay = document.getElementById("replay");
 
-  // ENVELOPE
-  const envelope = document.querySelector(".envelope");
-
-  // COUNTDOWN ELEMENTS
   const daysElement = document.getElementById("days");
   const hoursElement = document.getElementById("hours");
   const minutesElement = document.getElementById("minutes");
@@ -31,19 +24,31 @@ document.addEventListener("DOMContentLoaded", () => {
   let locked = false;
   let countdownInterval = null;
 
-  // CHECK THAT THE HTML STRUCTURE EXISTS
+  // Verify the required HTML structure.
   if (pages.some(page => !page)) {
-    console.error("One or more page elements are missing.");
+    console.error("Missing page element. Check page1 through page5.");
     return;
   }
 
-  // PAGE TRANSITION
+  if (!openEnvelope || !envelope) {
+    console.error("Envelope button or .envelope element is missing.");
+    return;
+  }
+
+  // Keep exactly one page active.
+  function updateDots(index) {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active-dot", i === index);
+    });
+  }
+
+  // Navigate between pages.
   function showPage(nextPage) {
     if (
       locked ||
-      nextPage === currentPage ||
       nextPage < 0 ||
-      nextPage >= pages.length
+      nextPage >= pages.length ||
+      nextPage === currentPage
     ) {
       return;
     }
@@ -55,156 +60,141 @@ document.addEventListener("DOMContentLoaded", () => {
     pages[previousPage].classList.remove("active");
     pages[previousPage].classList.add("exit");
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       pages[previousPage].classList.remove("exit");
-
       pages[nextPage].classList.add("active");
 
-      // UPDATE PROGRESS DOTS
-      dots.forEach((dot, index) => {
-        dot.classList.toggle("active-dot", index === nextPage);
-      });
-
       currentPage = nextPage;
+      updateDots(currentPage);
+
       locked = false;
 
-      // START COUNTDOWN WHEN THE FINAL PAGE OPENS
-      if (nextPage === 4) {
+      if (currentPage === 4) {
         startCountdown();
       }
-    }, 550);
+    }, 500);
   }
 
-  // ENVELOPE OPENING
-  if (openEnvelope && envelope) {
-    openEnvelope.addEventListener("click", () => {
-      if (locked || currentPage !== 0) return;
+  // OPEN ENVELOPE.
+  openEnvelope.addEventListener("click", () => {
+    if (locked || currentPage !== 0) return;
 
-      locked = true;
-      envelope.classList.add("opening");
+    locked = true;
+    openEnvelope.disabled = true;
 
-      setTimeout(() => {
+    envelope.classList.add("opening");
+
+    window.setTimeout(() => {
+      const previousPage = pages[0];
+      const nextPage = pages[1];
+
+      previousPage.classList.remove("active");
+      previousPage.classList.add("exit");
+
+      window.setTimeout(() => {
+        previousPage.classList.remove("exit");
+        nextPage.classList.add("active");
+
+        currentPage = 1;
+        updateDots(currentPage);
+
         locked = false;
-        showPage(1);
-      }, 1000);
-    });
-  }
+        openEnvelope.disabled = false;
+      }, 500);
 
-  // OPEN THE LITTLE NOTE
-  if (openLetter) {
-    openLetter.addEventListener("click", () => {
-      showPage(2);
-    });
-  }
+    }, 950);
+  });
 
-  // FINISH READING THE LETTER
-  if (finishLetter) {
-    finishLetter.addEventListener("click", () => {
-      showPage(3);
-    });
-  }
+  // OPEN THE LITTLE NOTE.
+  openLetter?.addEventListener("click", () => {
+    showPage(2);
+  });
 
-  // MOVE FROM MUSIC TO COUNTDOWN
-  if (musicNext) {
-    musicNext.addEventListener("click", () => {
-      showPage(4);
-    });
-  }
+  // FINISH THE LETTER.
+  finishLetter?.addEventListener("click", () => {
+    showPage(3);
+  });
 
-  // COUNTDOWN
+  // MUSIC TO COUNTDOWN.
+  musicNext?.addEventListener("click", () => {
+    showPage(4);
+  });
+
+  // ANNIVERSARY COUNTDOWN.
   function updateCountdown() {
-    // Anniversary: 31 December 2026, midnight (local time)
     const anniversary = new Date(2026, 11, 31, 0, 0, 0);
     const now = new Date();
 
     const difference = anniversary.getTime() - now.getTime();
 
     if (difference <= 0) {
-      if (daysElement) daysElement.textContent = "00";
-      if (hoursElement) hoursElement.textContent = "00";
-      if (minutesElement) minutesElement.textContent = "00";
-      if (secondsElement) secondsElement.textContent = "00";
+      daysElement.textContent = "00";
+      hoursElement.textContent = "00";
+      minutesElement.textContent = "00";
+      secondsElement.textContent = "00";
 
+      clearInterval(countdownInterval);
+      countdownInterval = null;
       return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor(
-      (difference / (1000 * 60 * 60)) % 24
-    );
-    const minutes = Math.floor(
-      (difference / (1000 * 60)) % 60
-    );
-    const seconds = Math.floor(
-      (difference / 1000) % 60
-    );
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
 
-    if (daysElement) {
-      daysElement.textContent = String(days).padStart(2, "0");
-    }
-
-    if (hoursElement) {
-      hoursElement.textContent = String(hours).padStart(2, "0");
-    }
-
-    if (minutesElement) {
-      minutesElement.textContent = String(minutes).padStart(2, "0");
-    }
-
-    if (secondsElement) {
-      secondsElement.textContent = String(seconds).padStart(2, "0");
-    }
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
   }
 
   function startCountdown() {
+    if (!daysElement || !hoursElement || !minutesElement || !secondsElement) {
+      return;
+    }
+
     if (countdownInterval) return;
 
     updateCountdown();
-
-    countdownInterval = setInterval(updateCountdown, 1000);
+    countdownInterval = window.setInterval(updateCountdown, 1000);
   }
 
-  // REPLAY THE EXPERIENCE
-  if (replay) {
-    replay.addEventListener("click", () => {
-      if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
+  // REPLAY.
+  replay?.addEventListener("click", () => {
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+
+    locked = false;
+    currentPage = 0;
+
+    envelope.classList.remove("opening");
+
+    pages.forEach((page, index) => {
+      page.classList.remove("active", "exit");
+
+      if (index === 0) {
+        page.classList.add("active");
       }
-
-      envelope?.classList.remove("opening");
-
-      pages.forEach((page, index) => {
-        page.classList.remove("active", "exit");
-
-        if (index === 0) {
-          page.classList.add("active");
-        }
-      });
-
-      dots.forEach((dot, index) => {
-        dot.classList.toggle("active-dot", index === 0);
-      });
-
-      currentPage = 0;
-      locked = false;
     });
-  }
 
-  // KEYBOARD NAVIGATION
-  document.addEventListener("keydown", (event) => {
-    // Ignore keyboard navigation while typing or using controls.
+    updateDots(0);
+  });
+
+  // KEYBOARD NAVIGATION.
+  document.addEventListener("keydown", event => {
+    const target = event.target;
+
     if (
-      event.target.closest("button, input, textarea, select, iframe")
+      target instanceof HTMLElement &&
+      target.closest("button, input, textarea, select, iframe")
     ) {
       return;
     }
 
-    // Do not interfere with scrolling through the letter.
-    if (
-      currentPage === 2 &&
-      ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)
-    ) {
+    if (currentPage === 2) {
       return;
     }
 
@@ -219,9 +209,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // INITIAL STATE
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("active-dot", index === 0);
+  // INITIAL STATE.
+  pages.forEach((page, index) => {
+    page.classList.toggle("active", index === 0);
+    page.classList.remove("exit");
   });
 
+  updateDots(0);
 });
