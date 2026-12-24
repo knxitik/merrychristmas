@@ -1,115 +1,335 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Merry Christmas, na bujamma</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#F8F0E6">
+    <meta name="description" content="A little Christmas surprise, made just for Keerthi.">
+
+    <title>A Little Christmas Letter For You ♡</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<section class="step on">
-  <div class="star" aria-hidden="true">✳&#xFE0E;</div>
-  <p class="kicker">a little christmas surprise</p>
-  <h1>Merry Christmas, <em>na bujamma.</em></h1>
-  <p class="intro">A little something made just for you. I hope this makes your Christmas a little more special.</p>
-  <button class="next">Open your surprise Madam ↗&#xFE0E;</button>
-  <p class="made">made with conrad's love · dec 25, 2026</p>
-</section>
 
-<section class="step">
-  <h2>A Letter For You!</h2>
-  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
-    <div class="back"></div>
-    <div class="note">for you, Keerthi</div>
-    <div class="flap"><i></i></div>
-    <div class="front"><i class="l"></i><i class="r"></i><i class="b"></i></div>
-    <div class="seal" aria-hidden="true"><svg viewBox="0 0 60 60" fill="none" stroke="#8a5a28" stroke-width="1.6" stroke-linejoin="round"><circle cx="30" cy="30" r="25"/><path d="M30 27C22 17 13 18 15 26s10 5 15 1c5 4 13 7 15-1s-7-9-15 1ZM28 29l-9 15 6-2 2 5 3-17 3 17 2-5 6 2-9-15"/><circle cx="30" cy="27.5" r="2.5"/></svg></div>
-  </div>
-  <p class="hint">(tap on the envelope to open)</p>
-</section>
+    <main class="scene" id="scene">
 
-<section class="step">
-  <article class="paper"><div id="letter">Merryyy Christmas!!!
+        <!-- Background decorations -->
+        <div class="snow-container" id="snow"></div>
 
-Keerthiii its finally the time of the year; not just because it is Christmas it is also because we are 6 like genuinely SIX days away from us turning into a year. Uk time did not fly, it just teleported again to December.
+        <div class="tape tape-a"></div>
+        <div class="tape tape-b"></div>
 
-The butterflies that lingered in my stomach, the texts we passed to each other, those reels reminding us of how we're just more than friends and we have a lot to face. I also remember that you sent me a reel saying "love you love you love you" like ammooooiiii madammm I did not know uh could lovebait me like that.
+        <div class="paper-scrap scrap-a">
+            made with<br>
+            love ♡
+        </div>
 
-We had our ups and downs, maybe a little more recently; but we faced them all and here are we! The first Christmas I have ever been serious tbh heheee loll.
+        <div class="paper-scrap scrap-b">
+            december<br>
+            memories.
+        </div>
 
-And uk wht we shall and we will celebrate Christmas one day together in our home, with our children. The warmth, the carols and the winter bells will all remind us of how far we would have been by that time.
 
-The glances we gave each other at school, the little game we played with our feet during lunch break, talks we had during test preparations in class. we never gave up even if we had difficult circumstances around us academics, parents and teachers; is what makes us stronger than ever and helps us deal with it.
+        <!-- PAGE 1: CHRISTMAS LANDING -->
 
-All of itt, I never want myself to forget these; I am totally convinced that even if I lost my memory the only thing that I would remember is uh. Maybe We did not give a lot of handwritten letters to each other, but I want you to know that whatever efforts we put into us, We will not stop appreciating it.
+        <section class="page active" id="page1">
 
-Well, I do not want to make this soo long uk yyy?? I have to save some words for new year too 😭😭😭😭
+            <div class="doodle doodle-1">✳</div>
+            <div class="doodle doodle-2">♡</div>
 
-Okieeeee just enjoy this Christmas and cut yourself some slack for this moment; I reckon that you will excel in your studies, and your health; please do not stop caring for yourself.
+            <p class="eyebrow">a little christmas surprise ♡</p>
 
-I loveeeeeee uhhhh sooo muchhhh Keerthiii (I am still waiting when uh would let me say "I love you more". I guess that right only stays with uhh 👀)
+            <h1>
+                Merry Christmas,
+                <span>my favourite person.</span>
+            </h1>
 
-Have a really great day ahead 😭😭😭😭😭😭💗💗💗💗💗💗💗💗💗💗💗🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀</div></article>
-  <button class="next">keep going</button>
-</section>
+            <p class="intro-text">
+                Six days away from a whole year of us.
+                And somehow, December is already here again.
+            </p>
 
-<section class="step">
-  <p class="more">I have one more thing for you.</p>
-  <div class="songs">
-    <h2>Songs that remind me of you</h2>
-    <article class="song">
-      <h3>All I Want for Christmas Is You</h3>
-      <p>for tonight</p>
-      <iframe src="https://open.spotify.com/embed/track/0bYg9bo50gSsH3LtXe2SQn" height="80" title="All I Want for Christmas Is You" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-    <article class="song">
-      <h3>Gundellona</h3>
-      <p>Every time this plays, I think of you.</p>
-      <iframe src="https://open.spotify.com/embed/track/6D2LwdOQ5gjoFrpkoO5fvu" height="80" title="Gundellona" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-    <article class="song">
-      <h3>Vachindamma</h3>
-      <p>this is played on a special occassion if you know 👀💗</p>
-      <iframe src="https://open.spotify.com/embed/track/6WQcCaXK4B1MYEMiV90j1O" height="80" title="Vachindamma" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-    <article class="song">
-      <h3>Inkem Inkem Inkem Kaavaale</h3>
-      <p>what more could i ask for?</p>
-      <iframe src="https://open.spotify.com/embed/track/3hglFJgXWPZUlHLfiDO35b" height="80" title="Inkem Inkem Inkem Kaavaale" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-    <article class="song">
-      <h3>Yenti Yenti</h3>
-      <p>😭💗🎀</p>
-      <iframe src="https://open.spotify.com/embed/track/0L0Dsl1GQEToluRJexhC43" height="80" title="Yenti Yenti" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-    <article class="song">
-      <h3>Undiporaadhey</h3>
-      <p>andham ammai nee lage untadi 👀💗🎀</p>
-      <iframe src="https://open.spotify.com/embed/track/5ObA6QZNWSfwKcwjmVagqu" height="80" title="Undiporaadhey" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-    <article class="song">
-      <h3>Kadalalle</h3>
-      <p>One of my favourites because it reminds me of you.</p>
-      <iframe src="https://open.spotify.com/embed/track/76qPrPwuu0gLX4P7e5TyTL" height="80" title="Kadalalle" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen"></iframe>
-    </article>
-  </div>
-  <button class="next">one last thing</button>
-</section>
+            <p class="hint">
+                tap the envelope to open it
+            </p>
 
-<section class="step">
-  <h2 id="when">Until our first anniversary</h2>
-  <div class="count">
-    <div><b id="d">0</b><span>Days</span></div>
-    <div><b id="h">00</b><span>Hours</span></div>
-    <div><b id="m">00</b><span>Minutes</span></div>
-    <div><b id="s">00</b><span>Seconds</span></div>
-  </div>
-  <p class="more">Here's to our little story. ♡</p>
-  <p class="made">— Conrad</p>
-  <button id="replay">Replay</button>
-</section>
-<script src="script.js"></script>
+            <button
+                class="envelope-wrap"
+                id="openEnvelope"
+                aria-label="Open your Christmas envelope"
+            >
+
+                <div class="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter-preview">
+                        <span>For Keerthi ♡</span>
+                        <small>a little letter</small>
+                    </div>
+
+                    <div class="flap"></div>
+
+                    <div class="pocket"></div>
+
+                    <div class="wax">
+                        ♡
+                    </div>
+
+                </div>
+
+            </button>
+
+            <p class="bottom-note">
+                CHRISTMAS · DECEMBER 25, 2026
+            </p>
+
+        </section>
+
+
+        <!-- PAGE 2: LETTER INTRODUCTION -->
+
+        <section class="page" id="page2">
+
+            <div class="doodle doodle-3">♡</div>
+            <div class="doodle doodle-4">✳</div>
+
+            <p class="eyebrow">for you, hehe</p>
+
+            <h2>a few words from me</h2>
+
+            <p class="intro-text">
+                A little something I wanted you to have
+                this Christmas.
+            </p>
+
+            <button class="open-letter" id="openLetter">
+
+                <span class="mini-paper">
+                    somethingg
+                    <br>
+                    <small>open me ♡</small>
+                </span>
+
+            </button>
+
+            <p class="hint">
+                click the little letter to read it
+            </p>
+
+        </section>
+
+
+        <!-- PAGE 3: THE CHRISTMAS LETTER -->
+
+        <section class="page letter-page" id="page3">
+
+            <div class="letter-decoration letter-decoration-1">✳</div>
+            <div class="letter-decoration letter-decoration-2">♡</div>
+
+            <article class="letter-card">
+
+                <div class="clip"></div>
+
+                <div class="letter-top">
+                    <p class="letter-date">
+                        DECEMBER 25, 2026
+                    </p>
+
+                    <p class="letter-title">
+                        Merryyy Christmas ♡
+                    </p>
+                </div>
+
+
+                <div class="letter-body">
+
+                    <p>
+                        Merryyy Christmas!!! Keerthiii its finally the time of the year; not just because it is Christmas it is also because we are 6 like genuinely SIX days away from us turning into a year. Uk time did not fly, it just teleported again to December. The butterflies that lingered in my stomach, the texts we passed to each other, those reels reminding us of how we're just more than friends and we have a lot to face. I also remember that you sent me a reel saying "love you love you love you" like ammooooiiii madammm I did not know uh could lovebait me like that.
+                    </p>
+
+                    <p>
+                        We had our ups and downs, maybe a little more recently; but we faced them all and here are we! The first Christmas I have ever been serious tbh heheee loll. And uk wht we shall and we will celebrate Christmas one day together in our home, with our children. The warmth, the carols and the winter bells will all remind us of how far we would have been by that time.
+                    </p>
+
+                    <p>
+                        The glances we gave each other at school, the little game we played with our feet during lunch break, talks we had during test preparations in class. we never gave up even if we had difficult circumstances around us academics, parents and teachers; is what makes us stronger than ever and helps us deal with it.
+                    </p>
+
+                    <p>
+                        All of itt, I never want myself to forget these; I am totally convinced that even if I lost my memory the only thing that I would remember is uh. Maybe We did not give a lot of handwritten letters to each other, but I want you to know that whatever efforts we put into us, We will not stop appreciating it.
+                    </p>
+
+                    <p>
+                        Well, I do not want to make this soo long uk yyy?? I have to save some words for new year too 😭😭😭😭 Okieeeee just enjoy this Christmas and cut yourself some slack for this moment; I reckon that you will excel in your studies, and your health; please do not stop caring for yourself.
+                    </p>
+
+                    <p>
+                        I loveeeeeee uhhhh sooo muchhhh Keerthiii (I am still waiting when uh would let me say "I love you more". I guess that right only stays with uhh 👀)
+                    </p>
+
+                    <p>
+                        Have a really great day ahead 😭😭😭😭😭😭💗💗💗💗💗💗💗💗💗💗💗🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀
+                    </p>
+
+                </div>
+
+
+                <div class="letter-signature">
+                    <span>♡</span>
+                </div>
+
+                <p class="letter-footer">
+                    a little piece of us · christmas 26
+                </p>
+
+            </article>
+
+            <button class="next-button" id="finishLetter">
+                one more thing →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 4: MUSIC -->
+
+        <section class="page music-page" id="page4">
+
+            <div class="doodle doodle-5">♫</div>
+            <div class="doodle doodle-6">♡</div>
+
+            <p class="eyebrow">a song for this moment</p>
+
+            <h2>Some things sound better together.</h2>
+
+            <p class="music-description">
+                A little Christmas music to go with your day.
+            </p>
+
+            <div class="music-card">
+
+                <div class="music-artwork">
+                    <span>♪</span>
+                    <p>Christmasss</p>
+                </div>
+
+                <div class="music-details">
+                    <p class="song-title">
+                        All I Want for Christmas Is You
+                    </p>
+
+                    <p class="song-artist">
+                        Mariah Carey
+                    </p>
+                </div>
+
+                <iframe
+                    class="spotify-player"
+                    src="https://open.spotify.com/embed/track/0bYg9bo50gSsH3LtXe2SQn?utm_source=generator&theme=0"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    title="All I Want for Christmas Is You on Spotify">
+                </iframe>
+
+            </div>
+
+            <button class="next-button" id="finishMusic">
+                one last thing →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 5: ANNIVERSARY COUNTDOWN -->
+
+        <section class="page ending" id="page5">
+
+            <div class="doodle doodle-7">✳</div>
+            <div class="doodle doodle-8">♡</div>
+
+            <div class="final-heart">💗</div>
+
+            <p class="eyebrow">and yes, </p>
+
+            <h2>One year of us.</h2>
+
+            <p class="ending-text">
+                Six days until another little milestone
+                in our story.
+            </p>
+
+            <p class="countdown-date">
+                December 31, 2026
+            </p>
+
+            <div class="countdown-grid">
+
+                <div class="countdown-card">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="countdown-card">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="countdown-card">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="countdown-card">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+            <p class="countdown-ending">
+                Here's to our little story. ♡
+            </p>
+
+            <div class="ending-decoration">
+                with love, always.
+            </div>
+
+            <button class="replay" id="replay">
+                ↻ Replay the surprise
+            </button>
+
+        </section>
+
+
+        <!-- PROGRESS INDICATORS -->
+
+        <div class="progress" aria-label="Page progress">
+
+            <span class="dot active-dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
